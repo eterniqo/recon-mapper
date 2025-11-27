@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Dark terminal theme - forensic intelligence aesthetic */
+    --background: 220 15% 8%;
+    --foreground: 210 20% 92%;
+
+    --card: 220 15% 11%;
+    --card-foreground: 210 20% 92%;
+
+    --popover: 220 15% 11%;
+    --popover-foreground: 210 20% 92%;
+
+    --primary: 199 89% 48%;
+    --primary-foreground: 220 15% 8%;
+
+    --secondary: 220 15% 15%;
+    --secondary-foreground: 210 20% 92%;
+
+    --muted: 220 15% 15%;
+    --muted-foreground: 210 10% 60%;
+
+    --accent: 142 71% 45%;
+    --accent-foreground: 220 15% 8%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 20% 98%;
+
+    --border: 220 15% 20%;
+    --input: 220 15% 15%;
+    --ring: 199 89% 48%;
+
+    --radius: 0.375rem;
+
+    /* Node type colors */
+    --node-web: 199 89% 48%;        /* Cyan blue for web endpoints */
+    --node-ssh: 142 71% 45%;        /* Green for SSH */
+    --node-rdp: 0 72% 51%;          /* Red for RDP */
+    --node-credential: 38 92% 50%;  /* Orange for credentials */
+    --node-artifact: 271 81% 56%;   /* Purple for artifacts */
+    
+    /* Canvas colors */
+    --canvas-bg: 220 15% 12%;
+    --canvas-grid: 220 15% 16%;
+    --canvas-line: 220 15% 25%;
+    
+    /* Glow effects */
+    --glow-primary: 199 89% 48% / 0.3;
+    --glow-accent: 142 71% 45% / 0.3;
+
+    --sidebar-background: 220 15% 10%;
+    --sidebar-foreground: 210 20% 92%;
+    --sidebar-primary: 199 89% 48%;
+    --sidebar-primary-foreground: 220 15% 8%;
+    --sidebar-accent: 220 15% 15%;
+    --sidebar-accent-foreground: 210 20% 92%;
+    --sidebar-border: 220 15% 20%;
+    --sidebar-ring: 199 89% 48%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-mono;
+    overflow: hidden;
+  }
+}
+
+/* React Flow custom styles */
+.react-flow {
+  background-color: hsl(var(--canvas-bg));
+}
+
+.react-flow__node {
+  font-family: 'Courier New', monospace;
+}
+
+.react-flow__edge-path {
+  stroke: hsl(var(--canvas-line));
+  stroke-width: 2;
+}
+
+.react-flow__edge.selected .react-flow__edge-path {
+  stroke: hsl(var(--primary));
+}
+
+.react-flow__handle {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: hsl(var(--primary));
+  border: 2px solid hsl(var(--background));
+}
+
+.react-flow__handle:hover {
+  background: hsl(var(--accent));
+  box-shadow: 0 0 10px hsl(var(--glow-accent));
+}
